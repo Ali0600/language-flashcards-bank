@@ -225,15 +225,6 @@ CLAUDE.md                Project conventions and gotchas (read first)
 - Shipped via EAS Build + OTA on the `production` channel
 - The bundled Gemini key is fine for personal use. If the app is ever shared outside, route calls through a server-side proxy (a Cloudflare Worker is the planned approach)
 
-## Experience Gained
-
-- Built an iOS app on Expo SDK 54 and React Native 0.81 with 15 Expo Router screens, op-sqlite, and Drizzle ORM with 9 generated migrations bundled into the JS at build time.
-- Wired Gemini 2.5 Flash through `@google/genai` to turn photos into structured JSON: images shrink to at most 1600px before upload, and a re-analysis audit sends cards in batches of 10.
-- Scheduled reviews with the FSRS algorithm via `ts-fsrs` ^5.3.2, with a default daily new-card limit of 10 and a repeat-playback loop you can set from 1 to 10 times.
-- Ranked iOS German voices in 3 tiers (Premium > Enhanced > compact) by parsing Apple's voice identifiers, because the Expo enum labels Premium voices as Default.
-- Gated every push and PR with 3 CI checks on GitHub Actions (`tsc`, ESLint, 148 Jest unit tests across 12 files), with both actions SHA-pinned and `permissions: contents: read`.
-- Shipped through EAS Build and EAS Update OTA: 4 build profiles in `eas.json` and a runtime version tied to the app version (`1.0.3`), so JS-only changes and schema migrations reach the phone without a rebuild.
-
 ## License
 
 Personal project. Not licensed for redistribution.
