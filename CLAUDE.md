@@ -8,6 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npx expo start --dev-client --clear` — Start with Metro cache cleared (use after env or babel changes)
 - `eas build --profile production --platform ios` — Cloud build, App Store-signed, for TestFlight
 - `eas build --profile development-device --platform ios` — Cloud build for ad-hoc install on a registered iPhone
+- `eas build --profile production --platform ios --non-interactive --auto-submit` — Rebuild and send it to TestFlight in one step (TestFlight builds expire 90 days after upload; the submit profile carries `ascAppId`, and the ASC API key lives on EAS). Don't add `--what-to-test`: on this plan it makes the auto-submit fail to schedule.
 - `eas submit --platform ios --profile production --latest` — Upload latest build to App Store Connect
 - `eas update --branch production --platform ios --message "..."` — Push an OTA JS update (always pass `--platform ios`; see Important Notes)
 - `eas env:create production --name <X> --value <Y> --type string` — Set a build-time env var (e.g. for `EXPO_PUBLIC_*` keys)
