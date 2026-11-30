@@ -32,7 +32,8 @@
   "submit": {
     "production": {
       "ios": {
-        "language": "en-US"
+        "language": "en-US",
+        "ascAppId": "6768128188"
       }
     }
   }
